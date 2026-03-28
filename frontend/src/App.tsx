@@ -1,0 +1,32 @@
+import { createBrowserRouter } from "react-router-dom";
+import Layout from "./layouts/Layout";
+import NotFoundPage from "./pages/NotFoundPage";
+import { RouterProvider } from "react-router";
+import HomePage from "./pages/HomePage";
+import StoryListPage from "./pages/StoryListPage";
+
+const routes = [
+  {
+    path:"/",
+    element:<Layout />,
+    errorElement: <NotFoundPage />,
+    children: [
+      {
+        path:"/",
+        element: <HomePage />,
+      },
+      {
+        path:"/stories",
+        element: <StoryListPage />
+      }
+    ]
+
+  }
+]
+
+
+const router = createBrowserRouter(routes);
+
+export default function App(){
+  return <RouterProvider router={router}/>
+}
